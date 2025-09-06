@@ -1,0 +1,6 @@
+{
+    "key": "ola",
+    "unreadMessages_zero": "Voce nao tem mensagens nao lidas",
+    "unreadMessages_one": "Voce tem 1 mensagem nao lida",
+    "unreadMessages_other": "Voce tem {{count}} mensagens nao lidas"
+}

@@ -1,0 +1,6 @@
+{
+    "key": "Hello World",
+    "unreadMessages_zero": "You have no unread messages",
+    "unreadMessages_one": "You have 1 unread message",
+    "unreadMessages_other": "You have {{count}} unread messages"
+}

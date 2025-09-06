@@ -1,8 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# Next.js Internationalization (i18n) Project
 
-## Getting Started
+A comprehensive Next.js application demonstrating internationalization implementation using `next-i18next`. This project was developed as part of a **Rocketseat** educational class to showcase best practices for building multilingual web applications.
 
-First, run the development server:
+## 🌐 Features
+
+- **Multi-language Support**: English and Portuguese locales
+- **SSG/SSR Compatible**: Works with both Static Site Generation and Server-Side Rendering
+- **Type-safe**: Built with TypeScript for better development experience
+- **Modern Stack**: Next.js 15 with React 19
+- **Styling**: Tailwind CSS for responsive design
+- **Developer Experience**: ESLint for code quality and Turbopack for faster builds
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js (version 18 or higher)
+- npm, yarn, pnpm, or bun
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone <repository-url>
+cd i18n-next
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+```
+
+3. Start the development server:
 
 ```bash
 npm run dev
@@ -14,27 +49,63 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+## 🌍 Internationalization Setup
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+This project uses [`next-i18next`](https://github.com/i18next/next-i18next) for internationalization:
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+- **Default Locale**: English (`en`)
+- **Supported Locales**: English (`en`), Portuguese (`pt`)
+- **Translation Files**: Located in `public/locales/[locale]/`
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Adding New Translations
 
-## Learn More
+1. Add your translation keys to the appropriate JSON files in `public/locales/`
+2. Use the `useTranslation` hook in your components:
 
-To learn more about Next.js, take a look at the following resources:
+```typescript
+import { useTranslation } from "next-i18next";
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+export default function MyComponent() {
+  const { t } = useTranslation("common");
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+  return <h1>{t("welcome")}</h1>;
+}
+```
 
-## Deploy on Vercel
+## 📁 Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+├── public/
+│   └── locales/           # Translation files
+│       ├── en/            # English translations
+│       └── pt/            # Portuguese translations
+├── src/
+│   ├── pages/             # Next.js pages
+│   └── styles/            # Global styles
+├── next-i18next.config.js # i18n configuration
+└── next.config.ts         # Next.js configuration
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+## 🛠️ Available Scripts
+
+- `npm run dev` - Start development server with Turbopack
+- `npm run build` - Build the application for production
+- `npm run start` - Start the production server
+- `npm run lint` - Run ESLint for code quality checks
+
+## 📚 Learning Resources
+
+This project was created as part of a **Rocketseat** educational class. For more learning content about React, Next.js, and modern web development, visit [Rocketseat](https://rocketseat.com.br/).
+
+## 🔗 Useful Links
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [next-i18next Documentation](https://github.com/i18next/next-i18next)
+- [i18next Documentation](https://www.i18next.com/)
+- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
+
+## 📄 License
+
+This project is for educational purposes as part of Rocketseat's curriculum.
